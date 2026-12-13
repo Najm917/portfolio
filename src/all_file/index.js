@@ -7,7 +7,9 @@ import ProjectsPage from "../pages/ProjectsPage";
 import EducationPage from "../pages/EducationPage";
 import SkillsPage from "../pages/SkillsPage";
 import FooterPage from "../pages/Footerpage";
-
+import LoginPage from "../pages/LoginPage";
+import SignupPage from "../pages/SignupPage";
+import ProfilePage from "../pages/ProfilePage";
 export {
   AboutPage,
   ContactPage,
@@ -17,4 +19,7 @@ export {
   ProjectsPage,
   EducationPage,
   FooterPage,
+  LoginPage,
+  SignupPage,
+  ProfilePage,
 };

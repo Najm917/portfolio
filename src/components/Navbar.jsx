@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { status, userData, isGuest } = useSelector((state) => state.auth);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,16 +66,40 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:flex items-center">
-            <Link
-              to="/contact"
-              className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0b1320] bg-teal-400 rounded-2xl hover:bg-teal-300 transition-all active:scale-95 cursor-pointer"
-              style={{
-                boxShadow: "0 8px 16px rgba(45, 212, 191, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.25)",
-              }}
-            >
-              Hire Me
-            </Link>
+          {/* Desktop Right: User Profile OR Login/Register */}
+          <div className="hidden md:flex items-center gap-3">
+            {status && userData ? (
+              <Link
+                to="/profile"
+                className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 hover:border-teal-400/50 transition-all"
+              >
+                {userData.avatarUrl ? (
+                  <img
+                    src={userData.avatarUrl}
+                    alt={userData.name}
+                    className="w-7 h-7 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="w-7 h-7 rounded-full bg-teal-400 text-[#0b1320] font-bold text-xs flex items-center justify-center">
+                    {userData.name?.charAt(0)?.toUpperCase() || "U"}
+                  </span>
+                )}
+                <span className="text-xs font-semibold text-white">
+                  {userData.name}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0b1320] bg-teal-400 rounded-2xl hover:bg-teal-300 transition-all active:scale-95 cursor-pointer"
+                style={{
+                  boxShadow:
+                    "0 8px 16px rgba(45, 212, 191, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.25)",
+                }}
+              >
+                {isGuest ? "Guest · Login" : "Login / Register"}
+              </Link>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -86,7 +113,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer Backdrop */}
       {isMenuOpen && (
         <div
           onClick={() => setIsMenuOpen(false)}
@@ -94,6 +121,7 @@ export default function Navbar() {
         />
       )}
 
+      {/* Mobile Drawer */}
       <aside
         className={`fixed top-0 right-0 h-full w-[270px] bg-[#0f172a] border-l border-white/10 z-50 p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out md:hidden ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
@@ -133,13 +161,24 @@ export default function Navbar() {
           </ul>
         </div>
 
-        <Link
-          to="/contact"
-          onClick={() => setIsMenuOpen(false)}
-          className="w-full text-center py-3 bg-teal-400 text-[#0b1320] font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-teal-300 transition-colors"
-        >
-          Get In Touch
-        </Link>
+        {status && userData ? (
+          <Link
+            to="/profile"
+            onClick={() => setIsMenuOpen(false)}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider rounded-xl"
+          >
+            <span>👤</span>
+            <span>{userData.name}</span>
+          </Link>
+        ) : (
+          <Link
+            to="/login"
+            onClick={() => setIsMenuOpen(false)}
+            className="w-full text-center py-3 bg-teal-400 text-[#0b1320] font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-teal-300 transition-colors"
+          >
+            {isGuest ? "Guest · Login" : "Login / Register"}
+          </Link>
+        )}
       </aside>
     </>
   );
